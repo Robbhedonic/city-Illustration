@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+*.swp
+*.sublime-*
+
+# Sass
+.sass-cache/
+*.css.map
+
+# Dependencies (si usas npm para compilar)
+node_modules/

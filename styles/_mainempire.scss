@@ -1,0 +1,926 @@
+@import "./empirev";
+
+// Base responsive
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.empire {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: linear-gradient(to bottom left, rgb(240, 246, 119), rgb(171, 97, 181), rgb(5, 51, 192));
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+// Área donde va el dibujo (objetos); el cielo ya es el fondo de .empire
+.empire__content {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+}
+
+// Objetos (nubes, sol, ciudad): escala uniforme; ciudad pegada a la primera línea verde
+.empire__inner {
+    width: 900px;
+    height: 680px;
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform-origin: center bottom;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.empire-h{
+    min-width: 100%;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+
+}
+.h-l-up{
+
+    width: 300px;
+}
+.h-l-down{
+
+width: 300px;
+height: 100px;
+.cloud{
+    position: relative;
+    width: 90px;
+    height: 30px;
+    top: -10px;
+    left: 40px;
+    border-radius: 15px;
+    background: white;
+    animation: move 8s linear infinite;
+    &::before{
+        background: rgb(255, 255, 255);
+        content: '';
+        position: absolute;
+        top: 10px;
+        left:18px;
+        width: 70px;
+        height: 40px;
+        border-radius: 50%;
+    }
+    &::after{
+        background: white;
+        content: '';
+        position: absolute;
+        top: -10px;
+        left: 15px;
+        width: 60px;
+        height: 40px;
+        border-radius: 50%;
+
+    }
+}
+.cloud-1 {
+    position: relative;
+    width: 110px;
+    height: 30px;
+    top: 30px;
+    left: 40px;
+    border-radius: 15px;
+    background: white;
+    animation: move 15s linear infinite;
+
+    &::before {
+        background: rgb(255, 255, 255);
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: 18px;
+        width: 60px;
+        height: 50px;
+        border-radius: 50%;
+    }
+
+    &::after {
+        background: white;
+        content: '';
+        position: absolute;
+        top: -10px;
+        left: 15px;
+        width: 60px;
+        height: 40px;
+        border-radius: 50%;
+
+    }
+}
+.cloud-2 {
+    position: relative;
+    width: 150px;
+    height: 30px;
+    top: 50px;
+    left: 200px;
+    border-radius: 15px;
+    background: white;
+    animation: move 15s linear infinite;
+
+    &::before {
+        background: rgb(255, 255, 255);
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: 18px;
+        width: 90px;
+        height: 50px;
+        border-radius: 50%;
+    }
+
+    &::after {
+        background: white;
+        content: '';
+        position: absolute;
+        top: -10px;
+        left: 55px;
+        width: 60px;
+        height: 40px;
+        border-radius: 50%;
+
+    }
+}
+.cloud-3 {
+    position: absolute;
+    width: 120px;
+    height: 30px;
+    top: 40px;
+    left: 10px;
+    border-radius: 15px;
+    background: white;
+    animation: move 15s linear infinite;
+
+    &::before {
+        background: rgb(255, 255, 255);
+        content: '';
+        position: absolute;
+        top: 5px;
+        left: 50px;
+        width: 60px;
+        height: 50px;
+        border-radius: 50%;
+    }
+
+    &::after {
+        background: white;
+        content: '';
+        position: absolute;
+        top: -15px;
+        left: 15px;
+        width: 60px;
+        height: 40px;
+        border-radius: 50%;
+
+    }
+}
+.cloud-4 {
+    position: absolute;
+    width: 120px;
+    height: 30px;
+    top: 150px;
+    left: 300px;
+    border-radius: 15px;
+    background: white;
+    animation: move 15s linear infinite;
+
+    &::before {
+        background: rgb(255, 255, 255);
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: 18px;
+        width: 60px;
+        height: 50px;
+        border-radius: 50%;
+    }
+
+    &::after {
+        background: white;
+        content: '';
+        position: absolute;
+        top: -10px;
+        left: 15px;
+        width: 60px;
+        height: 40px;
+        border-radius: 50%;
+
+    }
+}
+.cloud-5 {
+    position: absolute;
+    width: 120px;
+    height: 30px;
+    top: 20px;
+    left: 250px;
+    border-radius: 15px;
+    background: white;
+    animation: move 15s linear infinite;
+
+    &::before {
+        background: rgb(255, 255, 255);
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: 18px;
+        width: 60px;
+        height: 50px;
+        border-radius: 50%;
+    }
+
+    &::after {
+        background: white;
+        content: '';
+        position: absolute;
+        top: -10px;
+        left: 15px;
+        width: 60px;
+        height: 40px;
+        border-radius: 50%;
+
+    }
+}
+
+
+}
+
+.sun {
+    width: 80px;
+    height: 80px;
+    background: rgba(231, 47, 6, 0.76);
+    border-radius: 100px;
+    margin: 20px;
+    border:50% solid 10px rgba(13, 12, 12, 0.281);
+    /*filter: blur(1px);*/
+    box-shadow: 0 0 50px rgb(255, 106, 0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    animation: move 8s linear infinite;
+    border: solid 2px red;
+  
+         
+    .white-eye-sun{
+        background: white;
+        width: 45px;
+        height: 45px;
+        transform: rotate(45deg);
+        border-top-left-radius: 70%;
+        border-bottom-right-radius: 70%;
+        border: solid 4px rgb(20, 55, 86);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 2;
+        
+        .pupil-eye{
+            background: black;
+            width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            animation: move 20s linear infinite;
+        }
+    }
+
+
+}
+.ovni{
+ width: 100px;
+ height: 70px;
+ /*border: solid 1px white;*/
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+ /*background-image:linear-gradient( rgb(119, 246, 178), rgb(97, 181, 163), rgb(155, 173, 227));*/
+ border-radius: 80px;
+animation: move 5s linear infinite;
+ .top-ovni{
+    width: 60px;
+    height: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    /*border: 1px solid yellow;*/
+    align-items: end;
+    .antena-top-ovni{
+    background: black;
+    width: 2px;
+    height: 6px;
+    }
+ }
+
+
+ .face{
+    /*border: solid 1px white;*/
+    height: 10px;
+    width: 100px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: end;
+    .face-left{
+        width: 0px;
+        height: 0px;
+        border-bottom: 10px solid blueviolet;
+        border-right: 0px solid transparent;
+        border-left: 20px solid transparent;
+    }
+
+    .face-center{
+        width: 50px;
+        height: 10px;
+        background: blueviolet;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-evenly;
+        align-items: center;
+        .ovni-window{
+            background: red;
+            width: 5px;
+            height: 2px;
+        }
+    }
+    .face-right {
+        width: 0px;
+        height: 0px;
+        border-bottom: 10px solid blueviolet;
+        border-right: 20px solid transparent;
+        border-left: 0px solid transparent;
+    }
+
+ }
+ .down-face{
+    width: 100px;
+    height: 8px;
+    /*border: solid 1px white;*/
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: start;
+
+
+    .down-face-left {
+            width: 0px;
+            height: 0px;
+            border-top: 5px solid yellow;
+            border-right: 0px solid transparent;
+            border-left: 10px solid transparent;
+        }
+    
+        .down-face-center {
+            width: 50px;
+            height: 5px;
+            border: solid 1px white;
+            background: yellow;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+
+            .box-down-ovni{
+                width: 0px;
+                min-height: 0px;
+               
+                border-top: 5px solid rgb(64, 64, 28);
+                border-right: 2px solid transparent;
+                border-left: 2px solid transparent;
+
+            }
+        }
+    
+        .down-face-right {
+            width: 0px;
+            height: 0px;
+            border-top: 5px solid yellow;
+            border-right: 10px solid transparent;
+            border-left: 0px solid transparent;
+        }
+ }
+
+}
+
+.city {
+    min-width: 320px;
+    min-height: 460px;
+    margin-bottom: 0;
+
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    .tri-soviet-0{
+        width: 30px;
+        height: 30px;
+        border-bottom: 300px solid rgb(10, 11, 5);
+        border-right: 0px solid transparent;
+        border-left: 100px solid transparent;
+        
+    }
+    .tri-soviet-1 {
+        width: 0px;
+        height: 0px;
+        border-top: 70px solid rgb(240, 222, 134);
+        border-bottom: 300px solid rgb(29, 26, 32);
+        border-right: 15px solid transparent;
+        border-left: 15px solid transparent;
+        box-shadow: 0 0 40px rgb(255, 153, 0);
+        
+    
+    }
+    .tri-soviet-2 {
+        width: 30px;
+        height: 30px;
+        border-bottom: 300px solid rgb(9, 11, 5);
+        border-right: 100px solid transparent;
+        border-left: 0px solid transparent;
+    
+    }
+    .basic-building{
+        height: 330px;
+        width:16px ;
+        background:rgb(29, 26, 32) ;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-right: 20px;
+    }
+
+    .tower{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-right:20px ;
+        .modern-tower-bottom {
+            width: 0px;
+            height: 0px;
+           
+            border-bottom: 280px solid rgb(29, 26, 32);
+            border-right: 10px solid transparent;
+            border-left: 10px solid transparent;
+            /*box-shadow: 0 0 40px rgb(255, 153, 0);*/
+        
+        }
+        .modern-tower-top{
+            width:70px ;
+            height: 70px;
+            background-color: rgb(25, 25, 22);
+            transform: rotate(45deg);
+            border-top-left-radius: 100%;
+            border-bottom-right-radius: 80%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            .white-eye-sun{
+                width: 30px;
+                height: 30px;
+                border-radius: 10px;
+                background: yellow;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                .pupil-eye{
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 10px;
+                    background: black;
+                }
+            }
+
+
+            
+        }
+        .modern-tower-pro{
+            width: 30px;
+            height: 10px;
+            background:rgb(25, 25, 22) ;
+        }
+        
+    }
+   
+    
+    .building-left {
+        width: 30px;
+        height: 360px;
+        border: solid 1px $sha-line;
+        display: flex;
+        align-items: end;
+        .building-left-s {
+            width: 30px;
+            height: 340px;
+            border: solid 1px $sha-line;
+            display: flex;
+            flex-wrap: wrap;
+
+        
+        }
+    
+    }
+
+    .building-center {
+        width: 50px;
+        height: 380px;
+        border: solid 0.5px $sha-line;
+        display: flex;
+        justify-content: center;
+        align-items: end;
+        
+        .building-center-s {
+            width: 50px;
+            height: 340px;
+            border: solid 0.5px $sha-line;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        
+        }
+       
+    }
+    .building-right {
+        width: 30px;
+        height: 360px;
+        border: solid 1px $sha-line;
+
+        display: flex;
+        align-items: end;
+    
+        .building-right-s {
+            width: 30px;
+            height: 340px;
+            border: solid 1px $sha-line;
+            display: flex;
+            flex-wrap: wrap;
+            
+    
+        }
+    
+    }
+
+}
+.window {
+    width: 3px;
+    height: 4px;
+    background-color: rgb(246, 246, 197);
+    margin: 3px;
+    backdrop-filter: blur(1px);
+}
+.building-center, .building-center-s,.building-left,.building-left-s, .building-right, .building-right-s{
+    background: $bg-b;
+}
+.rascacielo{
+    width: 30px;
+    height: 450px;
+    border: solid 0.5px rgb(49, 49, 49);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    background-color: rgb(26, 25, 25);
+    margin-left: 10px;
+    .window-1 {
+            width: 1px;
+            height: 3px;
+            background-color: rgb(244, 244, 237);
+            margin: 2px;
+            backdrop-filter: blur(1px);
+        }
+}
+.window-2 {
+    width: 1px;
+    height: 3px;
+    background-color: rgb(244, 244, 237);
+    margin: 2px;
+    backdrop-filter: blur(1px);
+}
+.medium-building{
+    width: 70px;
+    height: 200px;
+    background-color: $bg-b;
+    margin-left: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes move{
+    0%{transform: translate(0);}
+    50%{transform: translate(50px);}
+    100%{transform: translate(10px);}
+
+}
+@keyframes move {
+    0% {
+        transform: translate(0);
+    }
+
+    50% {
+        transform: translate(50px);
+    }
+
+    100% {
+        transform: translate(0px);
+    }
+
+}
+
+// Mar: se extiende todo el ancho de la pantalla (fuera del área escalada)
+.mar {
+    width: 100vw;
+    height: 80px;
+    flex-shrink: 0;
+    background: linear-gradient(to bottom,
+        rgb(30, 80, 150),
+        rgb(20, 60, 120),
+        rgb(15, 45, 90)
+    );
+    position: relative;
+    overflow: hidden;
+}
+
+.mar-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    animation: wave 4s ease-in-out infinite;
+}
+
+.mar-wave--2 {
+    bottom: 8px;
+    height: 16px;
+    animation-delay: -1s;
+    opacity: 0.8;
+}
+
+.mar-wave--3 {
+    bottom: 16px;
+    height: 12px;
+    animation-delay: -2.5s;
+    opacity: 0.5;
+}
+
+@keyframes wave {
+    0%, 100% { transform: translateX(0) scaleY(1); }
+    50% { transform: translateX(-25%) scaleY(1.1); }
+}
+
+// Peces en el mar
+.fish {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-right: 12px solid rgba(255, 200, 100, 0.9);
+    top: 50%;
+    left: -20px;
+    animation: swim 8s linear infinite;
+    filter: drop-shadow(0 0 1px rgba(0,0,0,0.3));
+}
+
+.fish--2 {
+    top: 25%;
+    animation-duration: 10s;
+    animation-delay: -1s;
+    border-right-color: rgba(255, 180, 80, 0.85);
+}
+
+.fish--3 {
+    top: 70%;
+    animation-duration: 7s;
+    animation-delay: -3s;
+    border-right-color: rgba(255, 220, 120, 0.9);
+}
+
+.fish--4 {
+    top: 40%;
+    animation-duration: 11s;
+    animation-delay: -5s;
+    border-right-width: 10px;
+    border-top-width: 3px;
+    border-bottom-width: 3px;
+}
+
+.fish--5 {
+    top: 55%;
+    animation-duration: 9s;
+    animation-delay: -2s;
+    border-right-color: rgba(255, 160, 60, 0.9);
+}
+
+@keyframes swim {
+    0% { left: -20px; }
+    100% { left: 100vw; }
+}
+
+// Franjas a ancho completo (como el mar): verde, amarillo, gris
+.green-earth--full,
+.brown-under-earth--full,
+.footer--full {
+    width: 100vw;
+    flex-shrink: 0;
+    margin-top: 0;
+}
+
+.brown-under-earth {
+    height: 15px;
+    background: rgb(101, 67, 33);
+}
+
+.footer {
+    height: 15px;
+    background: rgb(40, 30, 20);
+}
+
+// Tráfico: 1ª línea gris (abajo, junto al mar) = derecha → izquierda
+.green-earth--street-top {
+    height: 12px;
+    min-height: 12px;
+}
+
+.green-earth--street-top .street--traffic {
+    position: relative;
+    overflow: hidden;
+    height: 8px;
+}
+
+.traffic-car {
+    position: absolute;
+    width: 8px;
+    height: 4px;
+    background: rgb(255, 220, 0);
+    bottom: 1px;
+    left: 100%;
+    animation: traffic 14s linear infinite;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.traffic-car:nth-child(1) { animation-delay: 0s; }
+.traffic-car:nth-child(2) { animation-delay: -2s; }
+.traffic-car:nth-child(3) { animation-delay: -4s; }
+.traffic-car:nth-child(4) { animation-delay: -6s; }
+.traffic-car:nth-child(5) { animation-delay: -8s; }
+.traffic-car:nth-child(6) { animation-delay: -10s; }
+
+@keyframes traffic {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-100vw - 20px)); }
+}
+
+// Tráfico: 2ª línea gris (arriba, junto a ciudad) = izquierda → derecha
+.green-earth--street-bottom {
+    height: 12px;
+    min-height: 12px;
+}
+
+.green-earth--street-bottom .street--traffic {
+    position: relative;
+    overflow: hidden;
+    height: 8px;
+}
+
+.street--traffic-reverse .traffic-car {
+    left: 0;
+    transform: translateX(calc(-100vw - 20px));
+    animation: traffic-reverse 14s linear infinite;
+}
+
+.street--traffic-reverse .traffic-car:nth-child(1) { animation-delay: 0s; }
+.street--traffic-reverse .traffic-car:nth-child(2) { animation-delay: -2s; }
+.street--traffic-reverse .traffic-car:nth-child(3) { animation-delay: -4s; }
+.street--traffic-reverse .traffic-car:nth-child(4) { animation-delay: -6s; }
+.street--traffic-reverse .traffic-car:nth-child(5) { animation-delay: -8s; }
+.street--traffic-reverse .traffic-car:nth-child(6) { animation-delay: -10s; }
+
+@keyframes traffic-reverse {
+    0% { transform: translateX(calc(-100vw - 20px)); }
+    100% { transform: translateX(0); }
+}
+
+.green-earth{
+    width: 100%;
+    height: 10px;
+    background: green;
+    display: flex;
+    align-items: center;
+    .street{
+        width: 100%;
+        height: 5px;
+        background: gray;
+    }
+    .gold{
+        width: 100%;
+        height: 6px;
+        background-color: rgb(207, 207, 17);
+        display: flex;
+        flex-direction: row;
+        justify-content: space-evenly;
+        align-items: center;
+        .decoration{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            .flowers {
+                width: 6px;
+                height: 6px;
+                background: rgb(209, 15, 15);
+                border-radius: 2px;
+            }
+            .maceta{
+                width: 0px;
+                min-height: 0px;
+                
+                border-top: 3px solid rgb(64, 64, 28);
+                border-right: 2px solid transparent;
+                border-left: 2px solid transparent;
+            }
+
+        }
+        
+    }
+}
+.no-earth-tower{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    .no-earth-tower-support{
+        width: 20px;
+        height: 150px;
+        background: black;
+        display: flex;
+        flex-direction: column ;
+        flex-wrap: wrap;
+        justify-content: space-evenly;
+        align-items: center;
+        .window-1{
+            width: 2px;
+            height: 4px;
+            background: yellow;
+        }
+
+    }
+    .no-earth-tower-big-circule{
+        border: solid black 10px;
+        width: 80px;
+        height: 80px;
+        border-radius: 70px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        .inside-tower {
+            width: 30px;
+            height: 30px;
+            background-color: rgb(13, 128, 23);
+            border-radius: 40px;
+            box-shadow: 0 0 20px rgb(246, 11, 11);
+    
+    
+        }
+    }
+        .no-earth-tower-small-circule {
+            border: solid black 10px;
+            width: 50px;
+            height: 50px;
+            border-radius: 70px;
+           
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+    
+            .inside-tower {
+                width: 30px;
+                height: 30px;
+                background-color: aqua;
+                border-radius: 40px;
+
+    
+    
+            }
+        }
+
+}
